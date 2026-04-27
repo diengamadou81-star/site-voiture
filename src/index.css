@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   STYLES GLOBAUX — AUTO PRESTIGE
+   ======================================== */
+
+/* Variables CSS globales */
+:root {
+  --gold: #D4A017;
+  --gold-light: #E8B830;
+  --gold-dark: #A87C10;
+  --dark: #0a0a0a;
+  --anthracite: #2a2a2a;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Reset et base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   TEXTURE GRAIN CSS
+   ======================================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Contenu au-dessus du grain */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   TYPOGRAPHIE
+   ======================================== */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ========================================
+   COMPOSANTS GLASSMORPHISM
+   ======================================== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 160, 23, 0.3);
+  box-shadow: 0 0 30px rgba(212, 160, 23, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ========================================
+   BOUTONS
+   ======================================== */
+.btn-gold {
+  background: linear-gradient(135deg, #D4A017 0%, #E8B830 50%, #D4A017 100%);
+  background-size: 200% auto;
+  color: #0a0a0a;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 0 25px rgba(212, 160, 23, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  background: transparent;
+  color: #D4A017;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.7rem 1.8rem;
+  border-radius: 2px;
+  border: 1px solid rgba(212, 160, 23, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  border-color: #D4A017;
+  background: rgba(212, 160, 23, 0.08);
+  box-shadow: 0 0 20px rgba(212, 160, 23, 0.2);
+}
+
+/* ========================================
+   GRADIENT MESH FOND
+   ======================================== */
+.mesh-bg {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(212, 160, 23, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 10%, rgba(212, 160, 23, 0.04) 0px, transparent 40%),
+    radial-gradient(at 60% 80%, rgba(42, 42, 42, 0.4) 0px, transparent 50%);
+}
+
+/* ========================================
+   SCROLLBAR PERSONNALISÉE
+   ======================================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A017;
+}
+
+/* ========================================
+   SÉLECTION DE TEXTE
+   ======================================== */
+::selection {
+  background: rgba(212, 160, 23, 0.3);
+  color: #fff;
+}
+
+/* ========================================
+   UTILITAIRES GOLD
+   ======================================== */
+.text-gold {
+  color: #D4A017;
+}
+
+.border-gold {
+  border-color: #D4A017;
+}
+
+.bg-gold {
+  background-color: #D4A017;
+}
+
+/* Ligne décorative or */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4A017, transparent);
+}
+
+/* Badge/pill */
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+  background: rgba(212, 160, 23, 0.1);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 100px;
+  color: #D4A017;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   FORMULAIRES
+   ======================================== */
+.input-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-dark::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.input-dark:focus {
+  border-color: rgba(212, 160, 23, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.08);
+}
+
+/* ========================================
+   ANIMATIONS UTILITAIRES
+   ======================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ========================================
+   RANGE INPUT (filtre prix)
+   ======================================== */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #D4A017;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(212, 160, 23, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #D4A017;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* Transition de page */
+.page-transition {
+  animation: fadeIn 0.4s ease-out;
+}
